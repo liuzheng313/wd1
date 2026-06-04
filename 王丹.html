@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亲爱的王丹，你还记得吗？</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'ZCOOL XiaoWei', 'Long Cang', '楷体', KaiTi, STKaiti, serif;
+    background: radial-gradient(ellipse at center, #3d0c1a 0%, #1f0510 50%, #0d0006 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* === Subtle texture overlay === */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.005) 2px, rgba(255,255,255,0.005) 4px);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* === Slow large gradient === */
+  .bg-glow {
+    position: fixed;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none; z-index: 0;
+    opacity: 0.35;
+  }
+  .bg-glow.g1 {
+    top: -300px; left: -200px;
+    background: radial-gradient(circle, #8b1a2b 0%, transparent 70%);
+  }
+  .bg-glow.g2 {
+    bottom: -300px; right: -200px;
+    background: radial-gradient(circle, #6b1020 0%, transparent 70%);
+  }
+
+  /* === Very slow subtle grid === */
+  .luxury-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 100px 100px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* === Main Card === */
+  .login-card {
+    position: relative; z-index: 10;
+    width: 460px;
+    padding: 55px 48px;
+    background: rgba(20, 4, 10, 0.75);
+    border-radius: 16px;
+    border: 1px solid rgba(180, 60, 80, 0.25);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.6),
+      0 0 2px rgba(180,60,80,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.03);
+    text-align: center;
+    /* No floating animation - stable and grounded */
+  }
+
+  /* Subtle inner glow line at top of card */
+  .login-card::before {
+    content: '';
+    position: absolute; top: 0; left: 40px; right: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,80,100,0.4), transparent);
+  }
+
+  /* === Title === */
+  .page-title {
+    font-family: 'ZCOOL XiaoWei', 'Long Cang', '楷体', KaiTi, serif;
+    font-size: 2.8em;
+    color: #f0d0d5;
+    text-shadow:
+      0 0 8px rgba(200, 60, 80, 0.6),
+      0 0 25px rgba(160, 30, 50, 0.4);
+    margin-bottom: 16px;
+    letter-spacing: 5px;
+    line-height: 1.5;
+  }
+
+  .heart-divider {
+    font-size: 1.1em;
+    color: rgba(200, 80, 100, 0.6);
+    letter-spacing: 8px;
+    margin-bottom: 36px;
+  }
+
+  /* === Input Fields === */
+  .field {
+    margin-bottom: 22px;
+    text-align: left;
+  }
+  .field label {
+    display: block;
+    color: rgba(220, 180, 190, 0.85);
+    font-size: 1em;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+  }
+  .field input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.15em;
+    font-family: 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    letter-spacing: 4px;
+    background: rgba(30, 8, 15, 0.7);
+    border: 1px solid rgba(180, 80, 100, 0.3);
+    border-radius: 10px;
+    color: #f0d0d5;
+    outline: none;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .field input:focus {
+    border-color: rgba(210, 90, 110, 0.7);
+    box-shadow:
+      0 0 0 3px rgba(180, 60, 80, 0.1),
+      0 0 25px rgba(160, 40, 60, 0.2);
+    background: rgba(35, 10, 18, 0.8);
+  }
+  .field input::placeholder {
+    color: rgba(180, 140, 150, 0.35);
+    letter-spacing: 3px;
+  }
+
+  /* === Button === */
+  .btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 14px;
+    font-size: 1.5em;
+    font-family: 'ZCOOL XiaoWei', 'Long Cang', '楷体', KaiTi, serif;
+    letter-spacing: 8px;
+    color: #fff;
+    background: linear-gradient(180deg, #9b2d3a 0%, #6b1525 100%);
+    border: 1px solid rgba(200, 100, 120, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 1px 3px rgba(200,100,120,0.15);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.15s;
+  }
+  .btn:hover {
+    background: linear-gradient(180deg, #b03a48 0%, #7d1e2e 100%);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.5), 0 0 20px rgba(200,80,100,0.15);
+  }
+  .btn:active {
+    transform: scale(0.98);
+    transition: transform 0.08s;
+  }
+
+  /* === Error Message === */
+  .error {
+    margin-top: 16px;
+    min-height: 24px;
+    font-size: 0.95em;
+    letter-spacing: 2px;
+    color: #e8909a;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .error.show {
+    opacity: 1;
+  }
+
+  /* === Side Photos === */
+  .side-photo {
+    position: fixed; z-index: 5;
+    width: 340px; height: 340px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(200, 80, 100, 0.35);
+    box-shadow:
+      0 0 30px rgba(200, 60, 80, 0.3),
+      0 0 60px rgba(160, 30, 50, 0.15);
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .side-photo.left {
+    left: calc(50% - 500px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .side-photo.right {
+    right: calc(50% - 500px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 500px) {
+    .login-card { width: 92vw; padding: 40px 24px; }
+    .page-title { font-size: 2em; letter-spacing: 3px; }
+    .btn { font-size: 1.2em; }
+  }
+  @media (max-width: 900px) {
+    .side-photo { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="luxury-grid"></div>
+
+  <!-- Side Photos -->
+  <img class="side-photo left" src="王丹.jpg" alt="王丹">
+  <img class="side-photo right" src="王丹.jpg" alt="王丹">
+
+  <div class="login-card">
+    <h1 class="page-title">亲爱的王丹，<br>你还记得吗？</h1>
+    <div class="heart-divider">—— 💌 ——</div>
+
+    <div class="field">
+      <label>账号</label>
+      <input type="text" id="username" name="u" value="" placeholder="请输入账号" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')">
+    </div>
+
+    <div class="field">
+      <label>密码</label>
+      <input type="password" id="password" name="p" value="" placeholder="请输入密码" autocomplete="new-password">
+    </div>
+
+    <button class="btn" onclick="doLogin()">打开记忆</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+<script>
+async function doLogin() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  const err = document.getElementById('errorMsg');
+
+  if (!u || !p) {
+    err.textContent = '账号和密码都要填哦';
+    err.classList.add('show');
+    return;
+  }
+
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username: u, password: p})
+    });
+    const d = await r.json();
+
+    if (d.success) {
+      err.textContent = '记忆之门正在打开...';
+      err.style.color = '#d4a0a8';
+      err.classList.add('show');
+      localStorage.setItem('wangdan_token', d.token);
+
+      const card = document.querySelector('.login-card');
+      card.style.transition = 'all 0.5s ease';
+      card.style.transform = 'scale(0.98)';
+      card.style.opacity = '0';
+
+      setTimeout(() => { window.location.href = '/welcome.html'; }, 600);
+    } else {
+      err.textContent = '账号或密码不对，再想想？';
+      err.style.color = '#e8909a';
+      err.classList.add('show');
+      // No shake - just fade the error in/out smoothly
+      err.style.opacity = '0';
+      requestAnimationFrame(() => { err.style.opacity = '1'; });
+    }
+  } catch (e) {
+    err.textContent = '网络请求失败，请检查';
+    err.style.color = '#e8909a';
+    err.classList.add('show');
+  }
+}
+
+document.onkeydown = e => { if (e.key === 'Enter') doLogin(); };
+
+// 强力清空 —— 延迟覆盖浏览器自动填充
+function clearFields() {
+  var u = document.getElementById('username');
+  var p = document.getElementById('password');
+  if (u) { u.value = ''; u.readOnly = true; }
+  if (p) { p.value = ''; p.readOnly = true; }
+  // 延迟解除只读（浏览器填充通常在100-500ms后）
+  setTimeout(function(){
+    if (u) { u.value = ''; u.readOnly = false; }
+    if (p) { p.value = ''; p.readOnly = false; }
+  }, 200);
+  setTimeout(function(){
+    if (u) u.value = '';
+    if (p) p.value = '';
+  }, 500);
+}
+clearFields();
+window.addEventListener('DOMContentLoaded', clearFields);
+window.addEventListener('pageshow', clearFields);
+window.addEventListener('load', clearFields);
+</script>
+</body>
+</html>
